@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        'ar': ['ar', 'sans-serif'],
-      },
+        ar: ["Layaan", "system-ui", "sans-serif"],
       },
     },
+  },
   plugins: [],
 };

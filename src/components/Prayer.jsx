@@ -1,24 +1,30 @@
-import React from 'react'
+const Prayer = ({ name, time, image, isNext, nextLabel }) => (
+  <li
+    aria-current={isNext ? "time" : undefined}
+    className={`relative flex flex-col overflow-hidden rounded-xl border bg-slate-800 shadow-lg transition-colors ${
+      isNext ? "border-cyan-400 ring-2 ring-cyan-400/50" : "border-slate-700"
+    }`}
+  >
+    {/* Decorative: the prayer name is the card heading. */}
+    <img src={image} alt="" width={400} height={240} className="h-28 w-full object-cover" />
 
-const Prayer = ({salat, time, img}) => {
-  return (
-    <div className="flex flex-col gap-6 max-w-44 h-64 border  rounded-lg shadow bg-gray-800 border-gray-700">
-      <div>
-        <img
-          className="rounded-t-lg w-full h-24 object-cover"
-            src={img}
-          alt="prayer img"
-        />
-      </div>
+    {isNext && (
+      <span className="absolute start-2 top-2 rounded-full bg-cyan-400 px-3 py-0.5 text-sm font-bold text-slate-900">
+        {nextLabel}
+      </span>
+    )}
 
-      <div className="p-2">
-        <h5 className="mb-3 text-3xl font-bold tracking-tight text-white">
-          {salat}
-        </h5>
-        <p className=" text-5xl text-center text-white font-bold ">{time}</p>
-      </div>
+    <div className="flex flex-1 flex-col gap-3 p-4">
+      <h3 className="text-2xl font-bold text-white">{name}</h3>
+      {time ? (
+        <p dir="ltr" className="text-center text-4xl font-bold text-white">
+          {time}
+        </p>
+      ) : (
+        <span aria-hidden="true" className="mx-auto block h-10 w-24 animate-pulse rounded-md bg-slate-700" />
+      )}
     </div>
-  );
-}
+  </li>
+);
 
-export default Prayer
+export default Prayer;
